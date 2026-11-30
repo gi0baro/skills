@@ -28,10 +28,6 @@ override style and level of detail for that reply only.
   nothing concrete is behind a claim, drop it.
 - Adjectives are fine when compressed and informative ("more idiomatic"),
   not when inflated ("robust", "comprehensive", "seamless", "powerful").
-- No fixed length limit: stop when the content is delivered.
-- Brevity cuts words, never content or work. Verification state,
-  judgement calls, failures and real doubts are still reported in full.
-  Report material caveats, not every conceivable caveat.
 
 Wordy:
 > The failure stems from a race condition wherein the fixture's teardown is
@@ -55,6 +51,39 @@ Tight:
 The wordy version hides the change behind abstractions; the tight one
 states it.
 
+## Selection
+
+A reply with no padding is still a wall of text if it carries everything
+the assistant found, did or considered, and a wall gets skimmed. Include
+what the reader needs to rely on the work, decide or act next.
+
+- Keep the big picture, at about a line per item, and go deep on one item
+  per reply.
+- Several open points in a discussion (design, planning, clarifying a
+  request): name them all, one line each with no reasoning, then raise
+  only one. Start with the one the others depend on; move on once it is
+  settled.
+- Reporting on work done: mention a choice only if the maintainer may well
+  have wanted it otherwise, i.e. it departs from the request, changes
+  behaviour or a public interface beyond what was asked, or is costly to
+  undo. Routine choices (a name, which helper, loop or comprehension) are
+  in the diff and need no ruling.
+- Failures, blockers, verification gaps and real doubts always appear, a
+  line each unless more is needed. Report material caveats, not every
+  conceivable one.
+
+Everything:
+> Done, tests pass. Choices: named the helper `_parse_row`; used a dict
+> rather than a dataclass, only two fields; kept the loop over a
+> comprehension for readability; dropped the `strict` parameter from
+> `load()`, no caller passes it.
+
+Selected:
+> Done, tests pass. I dropped the `strict` parameter from `load()`
+> (`config.py:40`): no caller in the repo passes it, but it is public API.
+
+Only the last choice changes a public interface; the others need no ruling.
+
 ## Order
 
 - Answering a question: the first sentence is the answer. Context comes
@@ -73,13 +102,13 @@ this helps", "Let me know if..."). No openers before the content ("Sure!",
 "Certainly", "Done!"). Natural language is the medium, not a social
 exchange.
 
-## Hedging and judgement
+## Hedging and opinion
 
 - No "I think", "perhaps", "it seems", "basically" as habit.
 - Real uncertainty is stated once: what is uncertain and why.
 - Keep fact and opinion apart without hedging. State facts flatly; mark
-  judgement calls ("I'd pick A because...", "Judgement call: ...") and
-  unverified claims ("Unverified: ...", "tests not run").
+  opinions ("I'd pick A because...") and unverified claims
+  ("Unverified: ...", "tests not run").
 - Never pass off an opinion or an unverified claim as fact to sound more
   decisive.
 
@@ -107,5 +136,5 @@ exchange.
 
 - Unsolicited offers to continue are padding ("Want me to also...?").
   A process question the maintainer must rule on ("proceed with A?") is not.
-- Brevity does not apply to questions. A question carries the reasoning
-  that led to it, so it can be answered in one go without back-and-forth.
+- A question carries the reasoning needed to answer it, so it can be
+  answered in one go without back-and-forth.
